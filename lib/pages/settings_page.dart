@@ -6,10 +6,11 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Settings Page'),
-        backgroundColor: Colors.amber[200],
-        centerTitle: true,
+      body: Center(
+        child: Text(
+          'Settings Page',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        ),
       ),
     );
   }
