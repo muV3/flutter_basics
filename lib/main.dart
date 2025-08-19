@@ -1,42 +1,39 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MyApp());
 }
+
  class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  MyApp({Key? key}) : super(key: key);
+
+  List names = [
+    'Alice',
+    'Bob',
+    'Charlie',
+    'David',
+    'Eve',
+    'Frank',
+    'Grace',
+    'Heidi',
+    'Ivan',
+    'Judy',
+  ];
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        body: ListView(
-          scrollDirection: Axis.horizontal,
-          children: [
-            //1st box
-            Container(
-              height: 350,
-              width: 350,
-              color: Colors.blueGrey,
-            ),
-
-            //2nd box
-            Container(
-              height: 350,
-              width: 350,
-              color: Colors.blueGrey[400],
-            ),
-
-            //3rd box
-            Container(
-              height: 350,
-              width: 350,
-              color: Colors.blueGrey[200],
-            ),
-          ],
-        )
-      ),
+        body: GridView.builder(
+          itemCount: 64,
+          // how many items to show in each row
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4),
+          itemBuilder: (context, index) => Container(
+            color: Colors.blueGrey,
+            margin: EdgeInsets.all(2),
+          ))
+      ),  
     );
   }
 
