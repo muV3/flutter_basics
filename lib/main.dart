@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:masterclass_1/pages/first_page.dart';
-import 'package:masterclass_1/pages/second_page.dart';
+import 'package:masterclass_1/pages/home_page.dart';
+import 'package:masterclass_1/pages/settings_page.dart';
 
 void main() {
   runApp(MyApp());
@@ -15,8 +16,9 @@ void main() {
       debugShowCheckedModeBanner: false,
       home: FirstPage(),
       routes: {
+        '/homepage': (context) => HomePage(),
         '/firstpage': (context) => FirstPage(),
-        '/secondpage': (context) => SecondPage(),
+        '/settingspage': (context) => SettingsPage(),
       },  
     );
   }
