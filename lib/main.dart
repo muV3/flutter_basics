@@ -25,14 +25,25 @@ void main() {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        body: GridView.builder(
-          itemCount: 64,
-          // how many items to show in each row
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4),
-          itemBuilder: (context, index) => Container(
-            color: Colors.blueGrey,
-            margin: EdgeInsets.all(2),
-          ))
+        body: Center(
+          child: GestureDetector(
+            onTap: () {
+              print("Container tapped!");
+            },
+            onLongPress: () {
+              print("Container long pressed!");
+            },
+            child: Container(
+              height: 200,
+              width: 200,
+              decoration: BoxDecoration(
+                color: Colors.amber,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Center(child: Text("Tap me!")),
+            ),
+          ),
+        )
       ),  
     );
   }
