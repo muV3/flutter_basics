@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:masterclass_1/pages/first_page.dart';
+import 'package:masterclass_1/pages/second_page.dart';
 
 void main() {
   runApp(MyApp());
@@ -7,44 +9,15 @@ void main() {
  class MyApp extends StatelessWidget {
   MyApp({Key? key}) : super(key: key);
 
-  List names = [
-    'Alice',
-    'Bob',
-    'Charlie',
-    'David',
-    'Eve',
-    'Frank',
-    'Grace',
-    'Heidi',
-    'Ivan',
-    'Judy',
-  ];
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        body: Center(
-          child: GestureDetector(
-            onTap: () {
-              print("Container tapped!");
-            },
-            onLongPress: () {
-              print("Container long pressed!");
-            },
-            child: Container(
-              height: 200,
-              width: 200,
-              decoration: BoxDecoration(
-                color: Colors.amber,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Center(child: Text("Tap me!")),
-            ),
-          ),
-        )
-      ),  
+      home: FirstPage(),
+      routes: {
+        '/firstpage': (context) => FirstPage(),
+        '/secondpage': (context) => SecondPage(),
+      },  
     );
   }
 
